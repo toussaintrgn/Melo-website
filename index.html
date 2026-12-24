@@ -11,7 +11,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://raw.githubusercontent.com/Polycraft1001/Melo/main/icon.png">
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Polycraft1001/Melo/main/icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="site.css?v=2">
   <script>
     // Applique le thème mémorisé avant l'affichage, pour éviter un flash.
     try {
@@ -21,7 +22,7 @@
       }
     } catch (e) {}
   </script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -38,17 +39,19 @@
     </symbol>
   </svg>
 
-  <header class="top wrap">
-    <a class="brand" href="#contenu">
-      <img src="https://raw.githubusercontent.com/Polycraft1001/Melo/main/icon.png" width="36" height="36" alt="">
-      <span>Melo</span>
-    </a>
-    <nav aria-label="Navigation principale">
-      <a href="#fonctions">Fonctionnalités</a>
-      <a href="#import">Import</a>
-      <a href="#installer">Installer</a>
-      <a href="https://github.com/Polycraft1001/Melo">GitHub</a>
-    </nav>
+  <header class="masthead">
+    <div class="top wrap">
+      <a class="brand" href="#contenu">
+        <img src="https://raw.githubusercontent.com/Polycraft1001/Melo/main/icon.png" width="36" height="36" alt="">
+        <span>Melo</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#fonctions">Fonctionnalités</a>
+        <a href="#import">Import</a>
+        <a href="#installer">Installer</a>
+        <a href="https://github.com/Polycraft1001/Melo">GitHub</a>
+      </nav>
+    </div>
   </header>
 
   <main id="contenu">
@@ -64,6 +67,7 @@
       </div>
 
       <div class="player" id="player" role="group" aria-label="Aperçu du lecteur, sans son">
+        <div class="phone-top" aria-hidden="true"><span>9:41</span><i></i></div>
         <div class="stage" aria-hidden="true">
           <div class="scene s-vinyl">
             <div class="record spin"><svg><use href="#cover"/></svg></div>
@@ -99,6 +103,10 @@
           </button>
           <button type="button" id="next" aria-label="Thème suivant"><svg viewBox="0 0 24 24"><path d="M4 5v14l11-7zM16 5h3v14h-3z"/></svg></button>
         </div>
+        <button type="button" class="up-next" id="up-next">
+          <img id="next-icon" src="https://raw.githubusercontent.com/Polycraft1001/Melo/main/icon.png" width="42" height="42" alt="">
+          <span><small>Thème suivant</small><span id="next-name">Affiche</span></span>
+        </button>
       </div>
 
       <fieldset class="picker">
@@ -109,10 +117,16 @@
 
     <section class="wrap block" id="fonctions">
       <h2>Ce que Melo sait faire</h2>
-      <div class="rows">
-        <article>
-          <h3>Écouter</h3>
+      <div class="features">
+        <article class="wide">
+          <div class="demo lyrics" id="lyrics" role="group" aria-label="Exemple de paroles synchronisées">
+            <button type="button" aria-current="true">La ville s'éteint, la platine tourne</button>
+            <button type="button">On garde le refrain pour plus tard</button>
+            <button type="button">Encore un tour avant la nuit</button>
+            <button type="button">Et le silence attend la fin</button>
+          </div>
           <div>
+            <h3>Écouter</h3>
             <p>La lecture continue en arrière-plan, avec les commandes sur l'écran verrouillé et au casque.</p>
             <ul>
               <li>Paroles synchronisées : touche une ligne pour y aller</li>
@@ -123,8 +137,13 @@
           </div>
         </article>
         <article>
-          <h3>Découvrir</h3>
+          <div class="demo radio">
+            <output id="genre" for="dial">Électro</output>
+            <input type="range" id="dial" min="0" max="6" step="1" value="2">
+            <label for="dial">Tourne le bouton pour changer de genre</label>
+          </div>
           <div>
+            <h3>Découvrir</h3>
             <p>L'accueil propose des mixes et des artistes selon tes écoutes, tes likes et tes playlists.</p>
             <ul>
               <li>Radios en direct du monde entier, par pays, genre ou nom</li>
@@ -134,8 +153,13 @@
           </div>
         </article>
         <article>
-          <h3>Garder</h3>
+          <div class="demo offline" aria-hidden="true">
+            <section><div>Trajet du matin <span>Sur l'iPhone</span></div><i style="--done:100%"></i></section>
+            <section><div>Révisions <span>Sur l'iPhone</span></div><i style="--done:100%"></i></section>
+            <section><div>Soirée <span>En cours</span></div><i style="--done:64%"></i></section>
+          </div>
           <div>
+            <h3>Garder</h3>
             <p>Télécharge une playlist entière : la copie sur l'iPhone est lue en priorité.</p>
             <ul>
               <li>Tes propres fichiers MP3, M4A et FLAC, avec égaliseur 5 bandes</li>
@@ -144,10 +168,20 @@
             </ul>
           </div>
         </article>
-        <article>
-          <h3>S'amuser</h3>
+        <article class="wide">
+          <div class="demo quiz">
+            <p>Quel thème de Melo joue ta musique sur une cassette ?</p>
+            <div class="answers" id="answers">
+              <button type="button">Vinyle</button>
+              <button type="button">Arcade</button>
+              <button type="button" data-good>Lo-fi</button>
+              <button type="button">Disco</button>
+            </div>
+            <p class="status" id="quiz-status" role="status"></p>
+          </div>
           <div>
-            <p>Le blind test pioche dans tes playlists : un extrait, 4 réponses.</p>
+            <h3>S'amuser</h3>
+            <p>Dans l'app, le blind test pioche dans tes playlists : un extrait, 4 réponses.</p>
             <ul>
               <li>Récap d'écoute calculé sur l'iPhone</li>
               <li>Rétrospective de l'année à partager en image</li>
@@ -155,9 +189,23 @@
             </ul>
           </div>
         </article>
-        <article>
-          <h3>Personnaliser</h3>
+        <article class="full">
+          <div class="demo custom" id="custom">
+            <div class="mini" aria-hidden="true">
+              <div class="thumb"></div>
+              <div><b>Ton thème</b><i></i></div>
+              <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>
+            </div>
+            <div class="swatches" id="swatches" role="group" aria-label="Couleur d'accent">
+              <button type="button" style="--c:#FF9E6D" aria-label="Abricot" aria-pressed="true"></button>
+              <button type="button" style="--c:#F5D547" aria-label="Citron" aria-pressed="false"></button>
+              <button type="button" style="--c:#7ED6A5" aria-label="Menthe" aria-pressed="false"></button>
+              <button type="button" style="--c:#7DB9F5" aria-label="Ciel" aria-pressed="false"></button>
+              <button type="button" style="--c:#F58FC0" aria-label="Rose" aria-pressed="false"></button>
+            </div>
+          </div>
           <div>
+            <h3>Personnaliser</h3>
             <p>Crée tes propres thèmes et partage-les par fichier, lien ou QR code.</p>
             <ul>
               <li>Widgets, écran verrouillé, Live Activity et Dynamic Island</li>
@@ -170,9 +218,11 @@
       </div>
     </section>
 
-    <section class="wrap block" id="import">
-      <h2>Viens avec tes playlists</h2>
-      <p class="intro">Colle un lien, vérifie l'aperçu, corrige une correspondance si besoin. Melo peut ensuite se synchroniser avec la playlist d'origine et ajouter les nouveaux titres.</p>
+    <section class="wrap block split" id="import">
+      <div>
+        <h2>Viens avec tes playlists</h2>
+        <p class="intro">Colle un lien, vérifie l'aperçu, corrige une correspondance si besoin. Melo peut ensuite se synchroniser avec la playlist d'origine et ajouter les nouveaux titres.</p>
+      </div>
       <dl class="sources">
         <div><dt>YouTube et YouTube Music</dt><dd>Playlists publiques ou non répertoriées</dd></div>
         <div><dt>Spotify</dt><dd>Playlists et albums publics</dd></div>

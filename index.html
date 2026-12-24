@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr" data-theme="vinyl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melo, le lecteur de musique iPhone aux 8 thèmes</title>
+  <meta name="description" content="Melo est un lecteur de musique pour iPhone : YouTube Music, radios en direct, mode hors ligne, import de playlists et 8 thèmes complets. Gratuit et open source.">
+  <meta name="theme-color" content="#1A120D">
+  <meta property="og:title" content="Melo">
+  <meta property="og:description" content="Le lecteur de musique iPhone qui change complètement de tête selon ton humeur.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Polycraft1001/Melo/main/icon.png">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Polycraft1001/Melo/main/icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Applique le thème mémorisé avant l'affichage, pour éviter un flash.
+    try {
+      var saved = localStorage.getItem('melo-theme');
+      if (/^(vinyl|poster|arcade|aurora|hardtekk|whitegirl|disco|lofi)$/.test(saved)) {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (e) {}
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <symbol id="cover" viewBox="0 0 200 200">
+      <rect width="200" height="200" class="c-bg"/>
+      <circle cx="200" cy="0" r="92" class="c-second"/>
+      <g transform="rotate(-16 100 104)">
+        <path d="M22 88a78 78 0 0 0 156 0z" class="c-rind"/>
+        <path d="M34 88a66 66 0 0 0 132 0z" class="c-flesh"/>
+        <path d="M88 98v34l30-17z" class="c-play"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="top wrap">
+    <a class="brand" href="#contenu">
+      <img src="https://raw.githubusercontent.com/Polycraft1001/Melo/main/icon.png" width="36" height="36" alt="">
+      <span>Melo</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#fonctions">Fonctionnalités</a>
+      <a href="#import">Import</a>
+      <a href="#installer">Installer</a>
+      <a href="https://github.com/Polycraft1001/Melo">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero wrap">
+      <div class="pitch">
+        <h1>Ta musique change de tête selon ton humeur.</h1>
+        <p class="lead">Melo est un lecteur pour iPhone qui cherche et lit la musique de YouTube et YouTube Music. Il a 8 thèmes, et chacun redessine toute l'app.</p>
+        <div class="actions">
+          <a class="button" href="#installer">Installer Melo</a>
+          <a class="button quiet" href="https://github.com/Polycraft1001/Melo">Voir le code</a>
+        </div>
+        <p class="meta">Version <span data-version>0.7.0</span>, iOS 17 ou plus récent, gratuit et open source.</p>
+      </div>
+
+      <div class="player" id="player" role="group" aria-label="Aperçu du lecteur, sans son">
+        <div class="stage" aria-hidden="true">
+          <div class="scene s-vinyl">
+            <div class="record spin"><svg><use href="#cover"/></svg></div>
+            <div class="arm"></div>
+          </div>
+          <div class="scene s-poster"><svg class="art"><use href="#cover"/></svg></div>
+          <div class="scene s-arcade"><div class="crt"><svg class="art"><use href="#cover"/></svg></div></div>
+          <div class="scene s-aurora"><div class="halo"></div><svg class="art"><use href="#cover"/></svg></div>
+          <div class="scene s-hardtekk"><b>HARD<br>TEKK</b><svg class="art"><use href="#cover"/></svg></div>
+          <div class="scene s-whitegirl">
+            <div class="strass"><div class="cd spin"></div></div>
+            <svg class="bow" viewBox="0 0 120 70"><path d="M58 32C40 4 10 0 8 14s2 40 10 44 30-8 40-22zM62 32c18-28 48-32 50-18s-2 40-10 44-30-8-40-22z"/><circle cx="60" cy="34" r="11"/></svg>
+          </div>
+          <div class="scene s-disco"><div class="cord"></div><div class="ball"></div></div>
+          <div class="scene s-lofi">
+            <div class="tape">
+              <div class="label">Face A, soir de pluie</div>
+              <div class="window"><i class="reel spin"></i><i class="reel spin"></i></div>
+              <div class="foot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="now" aria-live="polite">
+          <strong id="theme-name">Vinyle</strong>
+          <span id="theme-line">Platine et bois chaud</span>
+        </div>
+        <div class="bar" id="bar" aria-hidden="true"><i></i></div>
+        <div class="controls">
+          <button type="button" id="prev" aria-label="Thème précédent"><svg viewBox="0 0 24 24"><path d="M20 5v14L9 12zM5 5h3v14H5z"/></svg></button>
+          <button type="button" id="play" class="play" aria-label="Lancer l'animation">
+            <svg viewBox="0 0 24 24"><path class="i-play" d="M7 4v16l13-8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <button type="button" id="next" aria-label="Thème suivant"><svg viewBox="0 0 24 24"><path d="M4 5v14l11-7zM16 5h3v14h-3z"/></svg></button>
+        </div>
+      </div>
+
+      <fieldset class="picker">
+        <legend>Choisis un thème, toute la page suit</legend>
+        <div class="choices" id="choices"></div>
+      </fieldset>
+    </section>
+
+    <section class="wrap block" id="fonctions">
+      <h2>Ce que Melo sait faire</h2>
+      <div class="rows">
+        <article>
+          <h3>Écouter</h3>
+          <div>
+            <p>La lecture continue en arrière-plan, avec les commandes sur l'écran verrouillé et au casque.</p>
+            <ul>
+              <li>Paroles synchronisées : touche une ligne pour y aller</li>
+              <li>Fondu entre les titres, de 0 à 12 secondes</li>
+              <li>Vitesse de ×0,5 à ×2 et minuterie de veille</li>
+              <li>File d'attente à réorganiser par glisser-déposer</li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <h3>Découvrir</h3>
+          <div>
+            <p>L'accueil propose des mixes et des artistes selon tes écoutes, tes likes et tes playlists.</p>
+            <ul>
+              <li>Radios en direct du monde entier, par pays, genre ou nom</li>
+              <li>Radio lancée à partir de n'importe quel titre</li>
+              <li>Pages artiste avec albums, singles et artistes similaires</li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <h3>Garder</h3>
+          <div>
+            <p>Télécharge une playlist entière : la copie sur l'iPhone est lue en priorité.</p>
+            <ul>
+              <li>Tes propres fichiers MP3, M4A et FLAC, avec égaliseur 5 bandes</li>
+              <li>Ton serveur Navidrome, Subsonic ou Jellyfin, en streaming</li>
+              <li>Export des playlists en texte, en CSV ou en liens YouTube</li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <h3>S'amuser</h3>
+          <div>
+            <p>Le blind test pioche dans tes playlists : un extrait, 4 réponses.</p>
+            <ul>
+              <li>Récap d'écoute calculé sur l'iPhone</li>
+              <li>Rétrospective de l'année à partager en image</li>
+              <li>Envoi des écoutes à ListenBrainz, si tu le souhaites</li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <h3>Personnaliser</h3>
+          <div>
+            <p>Crée tes propres thèmes et partage-les par fichier, lien ou QR code.</p>
+            <ul>
+              <li>Widgets, écran verrouillé, Live Activity et Dynamic Island</li>
+              <li>9 icônes d'app, qui peuvent suivre le thème</li>
+              <li>Couleur d'accent reprise de la pochette en cours</li>
+            </ul>
+            <p><a href="https://github.com/Polycraft1001/Melo/blob/main/themes/README.md">Voir la galerie de thèmes</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap block" id="import">
+      <h2>Viens avec tes playlists</h2>
+      <p class="intro">Colle un lien, vérifie l'aperçu, corrige une correspondance si besoin. Melo peut ensuite se synchroniser avec la playlist d'origine et ajouter les nouveaux titres.</p>
+      <dl class="sources">
+        <div><dt>YouTube et YouTube Music</dt><dd>Playlists publiques ou non répertoriées</dd></div>
+        <div><dt>Spotify</dt><dd>Playlists et albums publics</dd></div>
+        <div><dt>Deezer</dt><dd>Playlists publiques, liens courts compris</dd></div>
+        <div><dt>Apple Music</dt><dd>Playlists et albums partagés publiquement</dd></div>
+        <div><dt>SoundCloud</dt><dd>Playlists publiques</dd></div>
+        <div><dt>Texte ou CSV</dt><dd>Un titre par ligne, ou un export comme celui d'Exportify</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap block" id="installer">
+      <h2>Installer Melo</h2>
+      <p class="intro">Melo n'est pas sur l'App Store. Il s'installe avec <a href="https://sidestore.io">SideStore</a> ou <a href="https://altstore.io">AltStore</a>, qui signent l'app avec ton propre Apple ID.</p>
+      <ol class="steps">
+        <li>
+          <h3>Ouvre les sources</h3>
+          <p>Dans SideStore, va dans <strong>Sources</strong>, puis touche <strong>+</strong>.</p>
+        </li>
+        <li>
+          <h3>Colle l'adresse de Melo</h3>
+          <div class="copy">
+            <code id="source">https://raw.githubusercontent.com/Polycraft1001/Melo/main/source.json</code>
+            <button type="button" class="button" id="copy">Copier</button>
+          </div>
+          <p class="status" id="copy-status" role="status"></p>
+        </li>
+        <li>
+          <h3>Installe l'app</h3>
+          <p>Choisis <strong>Melo</strong> dans la source. Les mises à jour arriveront au même endroit.</p>
+        </li>
+      </ol>
+      <p>Tu préfères le fichier ? <a href="https://github.com/Polycraft1001/Melo/releases/latest/download/Melo.ipa">Télécharger Melo.ipa</a> ou <a href="https://github.com/Polycraft1001/Melo/releases/latest">lire les notes de version</a>.</p>
+      <aside class="note">
+        <h3>Avant de mettre à jour</h3>
+        <p>Melo est un projet jeune qui évolue vite. Fais une sauvegarde de ta bibliothèque, et signale les bugs dans les <a href="https://github.com/Polycraft1001/Melo/issues">issues GitHub</a>.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Projet personnel, non affilié à YouTube, YouTube Music ni Google. Melo n'utilise pas d'API officielle. Les contenus appartiennent à leurs ayants droit respectifs.</p>
+    <p>Code sous <a href="https://github.com/Polycraft1001/Melo/blob/main/LICENSE">licence MIT</a>, par <a href="https://github.com/Polycraft1001">Polycraft1001</a>.</p>
+  </footer>
+</body>
+</html>

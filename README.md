@@ -2,6 +2,8 @@
 
 Site de présentation de [Melo](https://github.com/toussaintrgn/Melo), le lecteur de musique aux 18 thèmes pour iPhone et Android.
 
+**Voir le site : [toussaintrgn.github.io/Melo-website](https://toussaintrgn.github.io/Melo-website/)**
+
 HTML, CSS et JavaScript, sans dépendance ni étape de build.
 
 | Fichier | Contenu |

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Règles de confidentialité de Melo</title>
+  <meta name="description" content="Les données utilisées par Melo, où elles sont gardées et comment les supprimer, y compris celles de ton compte Google.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/themes.js"></script>
+  <style>
+    .legal { max-width: 760px; padding-top: clamp(2rem, 6vw, 4rem); }
+    .legal h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+    .legal h2 { font-size: 1.6rem; line-height: 1.2; margin: 2.6rem 0 .8rem; }
+    .legal p, .legal ul { margin-top: .8rem; }
+    .legal li { margin-top: .5rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/icon.png" width="36" height="36" alt="">Melo</a>
+  </header>
+
+  <main id="contenu" class="wrap legal">
+    <h1>Règles de confidentialité</h1>
+    <p class="small">Dernière mise à jour : 2 janvier 2027</p>
+    <p class="lead">Melo est un projet personnel, gratuit et open source. Il n'a ni publicité, ni mesure d'audience, ni serveur qui recueille tes données.</p>
+
+    <h2>Ce qui reste sur ton appareil</h2>
+    <p>Tes favoris, tes playlists, ton historique d'écoute, tes téléchargements et tes réglages sont enregistrés sur ton téléphone. Ils peuvent faire partie de la sauvegarde de ton appareil par Apple ou Google, si tu l'as activée.</p>
+
+    <h2>Ton compte Google (facultatif)</h2>
+    <p>Sur iPhone, tu peux connecter ton compte Google pour importer tes playlists YouTube Music. Cette fonction utilise les services API YouTube.</p>
+    <ul>
+      <li><strong>Accès demandé :</strong> la lecture seule de ton compte YouTube (<code>youtube.readonly</code>). Melo ne peut rien y modifier et ne voit jamais ton mot de passe.</li>
+      <li><strong>Données lues :</strong> la liste de tes playlists et, pour celles que tu choisis, les titres, les artistes ou chaînes, les durées et les images. Tes vidéos aimées ne sont lues que si tu choisis de les importer.</li>
+      <li><strong>Utilisation :</strong> uniquement afficher tes playlists et les copier dans ta bibliothèque Melo.</li>
+      <li><strong>Conservation :</strong> les playlists importées restent sur ton iPhone jusqu'à ce que tu les supprimes. Le jeton de connexion est gardé dans le trousseau de l'iPhone.</li>
+      <li><strong>Partage :</strong> ces données ne sont ni vendues, ni utilisées pour la publicité, ni envoyées au développeur de Melo.</li>
+    </ul>
+    <p>L'utilisation par Melo des informations reçues des API Google respecte les <a href="https://developers.google.com/terms/api-services-user-data-policy">règles sur les données utilisateur des services d'API Google</a>, y compris les exigences d'utilisation limitée.</p>
+    <p>Les <a href="https://www.youtube.com/t/terms">conditions d'utilisation de YouTube</a> et les <a href="https://policies.google.com/privacy">règles de confidentialité de Google</a> s'appliquent aussi.</p>
+
+    <h2>Retirer l'accès et supprimer tes données</h2>
+    <ul>
+      <li>Dans Melo : <strong>Réglages &gt; YouTube Music &gt; Déconnecter Google</strong>. Le jeton est effacé de l'iPhone et Melo demande à Google de révoquer l'accès.</li>
+      <li>Chez Google : <a href="https://myaccount.google.com/permissions">gérer les accès à ton compte</a>.</li>
+      <li>Les playlists déjà importées restent dans Melo après la déconnexion. Tu peux les supprimer dans la bibliothèque.</li>
+    </ul>
+
+    <h2>Les services contactés par Melo</h2>
+    <p>Pour fonctionner, Melo se connecte directement à des services externes. Comme tout site, ils reçoivent ton adresse IP et ce que tu leur demandes :</p>
+    <ul>
+      <li><strong>YouTube et YouTube Music :</strong> recherche et lecture.</li>
+      <li><strong>LRCLIB :</strong> paroles du titre écouté.</li>
+      <li><strong>Radio Browser et les stations choisies :</strong> radios en direct.</li>
+      <li><strong>Spotify, Deezer, Apple Music et SoundCloud :</strong> lecture des liens de playlists que tu importes.</li>
+      <li><strong>GitHub :</strong> contenus et mises à jour de Melo.</li>
+      <li><strong>ListenBrainz, si tu le connectes :</strong> titre, artiste et heure de tes écoutes.</li>
+      <li><strong>Ton serveur Navidrome ou Jellyfin, si tu l'ajoutes.</strong></li>
+    </ul>
+
+    <h2>Ce site</h2>
+    <p>Le site est hébergé par GitHub Pages, qui peut enregistrer ton adresse IP pour sa sécurité. Le thème que tu choisis est gardé dans ton navigateur.</p>
+
+    <h2>Contact et modifications</h2>
+    <p>Pour une question, ouvre un message public sur <a href="https://github.com/toussaintrgn/Melo/issues">GitHub</a>, sans y écrire d'informations personnelles. Tu peux aussi utiliser l'adresse e-mail affichée sur la page de connexion Google. Si ces règles changent, cette page et sa date seront mises à jour.</p>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot-links">
+      <a href="./">Accueil</a>
+      <a href="https://github.com/toussaintrgn/Melo">Code source</a>
+    </div>
+    <p>Melo n'est pas affilié à YouTube, YouTube Music ou Google.</p>
+  </footer>
+</body>
+</html>
